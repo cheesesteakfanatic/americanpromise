@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The American Promise — Tomorrow Will Be Better Than Today</title>
+<meta name="description" content="The American Dream asked you to hope. The American Promise asks us to build. A covenant between generations: tomorrow's America will be better than today's — for every single American.">
+<meta property="og:title" content="The American Promise">
+<meta property="og:description" content="A covenant between generations: tomorrow's America will be better than today's — for every single American.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>★</text></svg>">
+<style>
+:root{
+  --navy:#070d1f;
+  --navy-2:#0c1530;
+  --navy-3:#13204a;
+  --glory-blue:#0A3161;
+  --glory-red:#B31942;
+  --cream:#f4efe3;
+  --cream-dim:#cfc8b4;
+  --gold:#c9a227;
+  --gold-bright:#e8c95c;
+  --line:rgba(201,162,39,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--cream);
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+::selection{background:var(--glory-red);color:#fff}
+h1,h2,h3,.serif{font-family:'Fraunces',serif}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 4vw;
+  transition:background .5s,box-shadow .5s,padding .5s;
+}
+nav.scrolled{
+  background:rgba(7,13,31,.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line);
+  padding:.7rem 4vw;
+}
+.nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--cream)}
+.nav-star{color:var(--gold);font-size:1.1rem}
+.nav-brand span.word{font-family:'Fraunces',serif;font-weight:600;letter-spacing:.14em;font-size:.85rem;text-transform:uppercase}
+.nav-links{display:flex;gap:2.2rem;align-items:center}
+.nav-links a{
+  color:var(--cream-dim);text-decoration:none;font-size:.72rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold-bright)}
+.nav-cta{
+  border:1px solid var(--gold);color:var(--gold-bright)!important;
+  padding:.55rem 1.2rem;transition:all .3s!important;
+}
+.nav-cta:hover{background:var(--gold);color:var(--navy)!important}
+@media(max-width:780px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+#flag{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-shade{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(7,13,31,.2), rgba(7,13,31,.78) 70%),
+    linear-gradient(to bottom, rgba(7,13,31,.55), rgba(7,13,31,.25) 40%, rgba(7,13,31,.92) 96%);
+}
+.hero-content{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 6vw;
+}
+.hero-kicker{
+  display:flex;align-items:center;gap:1rem;
+  color:var(--gold-bright);font-size:.75rem;font-weight:600;
+  letter-spacing:.45em;text-transform:uppercase;
+  opacity:0;animation:rise 1.2s .3s forwards;
+}
+.hero-kicker::before,.hero-kicker::after{content:"";width:48px;height:1px;background:var(--gold)}
+.hero h1{
+  margin:1.6rem 0 1.2rem;
+  font-size:clamp(2.8rem,9.5vw,8.2rem);
+  font-weight:900;line-height:.98;letter-spacing:-.01em;
+  text-shadow:0 4px 60px rgba(0,0,0,.55);
+}
+.hero h1 .hw{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .hw i{display:inline-block;font-style:normal;transform:translateY(110%);animation:slideup 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .hw:nth-child(1) i{animation-delay:.45s}
+.hero h1 .hw:nth-child(2) i{animation-delay:.6s}
+.hero h1 .hw:nth-child(3) i{animation-delay:.75s;color:var(--gold-bright)}
+.hero-sub{
+  max-width:620px;font-size:clamp(1rem,1.6vw,1.25rem);color:var(--cream);
+  font-weight:300;text-shadow:0 2px 30px rgba(0,0,0,.7);
+  opacity:0;animation:rise 1.2s 1.15s forwards;
+}
+.hero-sub b{font-weight:600;color:var(--gold-bright)}
+.hero-actions{display:flex;gap:1.2rem;margin-top:2.6rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:rise 1.2s 1.4s forwards}
+.btn{
+  display:inline-block;text-decoration:none;font-size:.78rem;font-weight:600;
+  letter-spacing:.28em;text-transform:uppercase;padding:1.05rem 2.4rem;transition:all .35s;
+}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,162,39,.35)}
+.btn-ghost{border:1px solid rgba(244,239,227,.5);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream);background:rgba(244,239,227,.08)}
+.scroll-cue{
+  position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  color:var(--cream-dim);font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;
+  opacity:0;animation:rise 1.2s 1.9s forwards;
+}
+.scroll-cue::after{content:"";width:1px;height:54px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideup{to{transform:translateY(0)}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative;padding:9rem 6vw}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{
+  display:flex;align-items:center;gap:1rem;color:var(--gold);
+  font-size:.72rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;margin-bottom:1.8rem;
+}
+.kicker::before{content:"";width:42px;height:1px;background:var(--gold)}
+h2{font-size:clamp(2.2rem,5vw,4rem);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.lede{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--cream-dim);max-width:46ch}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}.rv.d4{transition-delay:.48s}.rv.d5{transition-delay:.6s}
+
+/* ---------- PREMISE ---------- */
+#premise{background:linear-gradient(var(--navy),var(--navy-2))}
+.premise-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:start}
+@media(max-width:900px){.premise-grid{grid-template-columns:1fr;gap:3rem}}
+.premise-statement{
+  font-family:'Fraunces',serif;font-size:clamp(1.6rem,3.2vw,2.5rem);
+  font-weight:400;line-height:1.4;
+}
+.premise-statement em{font-style:italic;color:var(--gold-bright)}
+.premise-statement .strike{position:relative;white-space:nowrap}
+.premise-statement .strike::after{
+  content:"";position:absolute;left:-2%;right:-2%;top:54%;height:3px;background:var(--glory-red);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.2s .6s cubic-bezier(.2,.7,.2,1);
+}
+.premise-statement.in .strike::after{transform:scaleX(1)}
+.premise-copy p{margin-bottom:1.4rem;color:var(--cream-dim);font-size:1.02rem}
+.premise-copy p b{color:var(--cream);font-weight:600}
+.covenant{
+  margin-top:2.4rem;border-left:2px solid var(--gold);padding:1.4rem 0 1.4rem 1.8rem;
+  font-family:'Fraunces',serif;font-size:1.25rem;line-height:1.55;color:var(--cream);
+}
+
+/* ---------- MARQUEE ---------- */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:1.6rem 0;overflow:hidden;white-space:nowrap;background:var(--navy-2);
+}
+.marquee-track{display:inline-block;animation:scrollx 38s linear infinite}
+.marquee span{
+  font-family:'Fraunces',serif;font-size:1.05rem;letter-spacing:.45em;
+  text-transform:uppercase;color:var(--cream-dim);margin:0 1.6rem;
+}
+.marquee .star{color:var(--gold)}
+@keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- PILLARS ---------- */
+#pillars{background:var(--navy-2)}
+.pillars-head{display:flex;justify-content:space-between;align-items:end;gap:3rem;margin-bottom:4.5rem;flex-wrap:wrap}
+.pillar{
+  display:grid;grid-template-columns:140px 1fr;gap:3rem;
+  padding:3.4rem 0;border-top:1px solid var(--line);align-items:start;
+  transition:background .4s;position:relative;
+}
+.pillar:last-child{border-bottom:1px solid var(--line)}
+.pillar:hover{background:linear-gradient(90deg,rgba(201,162,39,.05),transparent 60%)}
+.pillar-num{
+  font-family:'Fraunces',serif;font-size:3.4rem;font-weight:300;color:transparent;
+  -webkit-text-stroke:1px var(--gold);line-height:1;
+}
+.pillar h3{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;margin-bottom:1rem}
+.pillar h3 .tag{
+  display:inline-block;vertical-align:middle;margin-left:1rem;
+  font-family:'Inter',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--glory-red);border:1px solid rgba(179,25,66,.5);
+  padding:.3rem .7rem;border-radius:2rem;
+}
+.pillar p{color:var(--cream-dim);max-width:62ch}
+.pillar p b{color:var(--cream);font-weight:600}
+@media(max-width:720px){.pillar{grid-template-columns:1fr;gap:1rem}.pillar-num{font-size:2.4rem}}
+
+/* ---------- HORIZON ---------- */
+#horizon{background:linear-gradient(var(--navy-2),var(--navy))}
+.timeline{margin-top:5rem;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:0;right:0;top:9px;height:1px;
+  background:linear-gradient(90deg,var(--gold),var(--line));
+}
+.timeline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem}
+@media(max-width:900px){.timeline-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.timeline-grid{grid-template-columns:1fr}.timeline::before{display:none}}
+.t-item{position:relative;padding-top:2.4rem}
+.t-item::before{
+  content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;
+  border:1px solid var(--gold);background:var(--navy);
+}
+.t-item::after{
+  content:"";position:absolute;top:5px;left:5px;width:9px;height:9px;border-radius:50%;background:var(--gold);
+}
+.t-year{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--gold-bright);margin-bottom:.6rem}
+.t-item p{font-size:.92rem;color:var(--cream-dim)}
+.t-item p b{color:var(--cream);font-weight:600}
+
+/* ---------- CREED ---------- */
+#creed{background:var(--navy);text-align:center}
+#creed .wrap{max-width:880px}
+.creed-line{
+  font-family:'Fraunces',serif;font-size:clamp(1.3rem,2.6vw,1.9rem);
+  font-weight:400;line-height:1.5;margin:1.9rem 0;color:var(--cream);
+}
+.creed-line .gold{color:var(--gold-bright)}
+.creed-final{
+  margin-top:4rem;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700;font-style:italic;
+  background:linear-gradient(100deg,var(--cream),var(--gold-bright),var(--cream));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.creed-stars{margin:3rem 0 0;color:var(--gold);letter-spacing:1.4rem;font-size:1rem}
+
+/* ---------- PLEDGE ---------- */
+#pledge{background:linear-gradient(180deg,var(--navy),#0d1430 60%,var(--glory-blue) 220%)}
+.pledge-box{
+  max-width:760px;margin:0 auto;text-align:center;
+  border:1px solid var(--line);padding:clamp(2.5rem,6vw,5rem);
+  background:rgba(12,21,48,.55);backdrop-filter:blur(8px);position:relative;
+}
+.pledge-box::before,.pledge-box::after{
+  content:"★";position:absolute;color:var(--gold);font-size:.85rem;opacity:.8;
+}
+.pledge-box::before{top:1.1rem;left:1.3rem}
+.pledge-box::after{top:1.1rem;right:1.3rem}
+.pledge-box h2{margin-bottom:1.2rem}
+.pledge-box>p{color:var(--cream-dim);max-width:50ch;margin:0 auto 2.6rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;text-align:left}
+form .full{grid-column:1/-1}
+input{
+  width:100%;background:rgba(7,13,31,.7);border:1px solid rgba(244,239,227,.18);
+  color:var(--cream);padding:1.05rem 1.2rem;font-family:'Inter',sans-serif;font-size:.95rem;
+  transition:border-color .3s;
+}
+input::placeholder{color:rgba(207,200,180,.5)}
+input:focus{outline:none;border-color:var(--gold)}
+form button{
+  grid-column:1/-1;cursor:pointer;border:none;background:var(--glory-red);color:#fff;
+  font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.3em;
+  text-transform:uppercase;padding:1.15rem;transition:all .35s;
+}
+form button:hover{background:#d11e4e;box-shadow:0 12px 40px rgba(179,25,66,.4);transform:translateY(-2px)}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+
+/* ---------- FOOTER ---------- */
+footer{
+  border-top:1px solid var(--line);padding:3.5rem 6vw;
+  display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;
+  background:var(--navy);
+}
+footer .f-brand{font-family:'Fraunces',serif;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;font-weight:600}
+footer .f-brand .nav-star{margin-right:.5rem}
+footer p{font-size:.78rem;color:rgba(207,200,180,.55)}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-brand" href="#top">
+    <span class="nav-star">★</span>
+    <span class="word">The American Promise</span>
+  </a>
+  <div class="nav-links">
+    <a href="#premise">The Premise</a>
+    <a href="#pillars">The Pillars</a>
+    <a href="#horizon">The Horizon</a>
+    <a href="#creed">The Creed</a>
+    <a class="nav-cta" href="#pledge">Take the Pledge</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="flag" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <div class="hero-kicker">A Covenant Between Generations</div>
+    <h1>
+      <span class="hw"><i>The&nbsp;</i></span><span class="hw"><i>American&nbsp;</i></span><span class="hw"><i>Promise</i></span>
+    </h1>
+    <p class="hero-sub">The American Dream asked you to hope. <b>The American Promise asks us to build</b> — so that tomorrow's America is better than today's, for every single American.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#pledge">Take the Pledge</a>
+      <a class="btn btn-ghost" href="#premise">Read the Platform</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<section id="premise">
+  <div class="wrap premise-grid">
+    <div>
+      <div class="kicker rv">The Premise</div>
+      <p class="premise-statement rv d1">
+        No longer the <span class="strike">American&nbsp;Dream.</span><br>
+        From this day forward — <em>the American Promise.</em>
+      </p>
+      <div class="covenant rv d3">
+        "The American Promise is a binding commitment from this generation to the next: tomorrow's America will be better than today's — measurably, materially, for every single American."
+      </div>
+    </div>
+    <div class="premise-copy">
+      <p class="rv d2">For a century, the Dream was the deal: work hard, play by the rules, and you'll do better than your parents. That deal has frayed. Wages stalled while costs soared. Communities hollowed out. A generation now believes — for the first time in our history — that their children will live worse lives than they do.</p>
+      <p class="rv d3"><b>We reject that future.</b> Not with nostalgia, and not with rage, but with a covenant. The Dream was something you chased alone. The Promise is something we keep together.</p>
+      <p class="rv d4">And we will say the honest part out loud: a promise this large requires <b>sacrifice — real, shared, and honest.</b> We will ask today's Americans to plant trees whose shade they may never sit in. We are not promising you an easier today. We are promising your great-grandchildren a greater America.</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mtrack">
+    <span>One Nation</span><span class="star">★</span><span>Under God</span><span class="star">★</span><span>Liberty</span><span class="star">★</span><span>Justice</span><span class="star">★</span><span>Prosperity For All</span><span class="star">★</span>
+  </div>
+</div>
+
+<section id="pillars">
+  <div class="wrap">
+    <div class="pillars-head">
+      <div>
+        <div class="kicker rv">The Platform</div>
+        <h2 class="rv d1">Five Pillars.<br>One Promise.</h2>
+      </div>
+      <p class="lede rv d2">Not a wish list — a build plan. Each pillar is a commitment with a horizon measured in generations, not news cycles.</p>
+    </div>
+
+    <article class="pillar rv">
+      <div class="pillar-num">I</div>
+      <div>
+        <h3>Healthcare for Tomorrow <span class="tag">Cures, Not Co-pays</span></h3>
+        <p>We stop treating healthcare as a bill to argue over and start treating it as <b>infrastructure to build</b>. Cure-driven moonshots against cancer, Alzheimer's, and addiction. Preventive care from birth. Modernized rural and community hospitals. Price transparency that makes the system answer to patients. We invest in the medicine of 2050 — so the next generation inherits cures, not premiums.</p>
+      </div>
+    </article>
+
+    <article class="pillar rv">
+      <div class="pillar-num">II</div>
+      <div>
+        <h3>The Promise Account <span class="tag">Every Child a Shareholder</span></h3>
+        <p>Every child born in America receives a <b>Promise Account at birth</b>: a sovereign-backed investment account, seeded and funded by the taxpaying body, invested in the engines of American growth — including the AI boom about to create the greatest wealth in human history. If American innovation makes trillions, <b>American children hold shares.</b> At adulthood: education, a first home, a first business, a secure start.</p>
+      </div>
+    </article>
+
+    <article class="pillar rv">
+      <div class="pillar-num">III</div>
+      <div>
+        <h3>Community Investment <span class="tag">Prosperity Is Local</span></h3>
+        <p>Prosperity is local before it is national. Sustained investment in the places where life actually happens: <b>main streets, trade schools, transit, parks, broadband, housing</b>, and the civic halls and houses of worship that bind neighbors together. A nation of strong communities cannot be a weak country.</p>
+      </div>
+    </article>
+
+    <article class="pillar rv">
+      <div class="pillar-num">IV</div>
+      <div>
+        <h3>Law, Order &amp; Justice <span class="tag">Safety Earns Trust</span></h3>
+        <p>No community can prosper where it does not feel safe — and no justice system earns trust it does not deserve. <b>Fund the police and hold them to the highest standard.</b> Punish violence swiftly. Treat addiction as the disease it is. Streets safe enough for children to play on; courts fair enough that every American believes in them. Safety and justice are the same promise spoken twice.</p>
+      </div>
+    </article>
+
+    <article class="pillar rv">
+      <div class="pillar-num">V</div>
+      <div>
+        <h3>Shared Sacrifice, Shared Reward <span class="tag">The Oath We Take</span></h3>
+        <p>The Promise is funded honestly: by a growing economy, by every generation paying forward what it received, and by the discipline to <b>invest before we consume</b>. We champion national service, civic duty, and work — because the Promise is not a benefit you receive. It is an oath you take.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="horizon">
+  <div class="wrap">
+    <div class="kicker rv">The Horizon</div>
+    <h2 class="rv d1">2026 → 2076.<br>A fifty-year build.</h2>
+    <div class="timeline">
+      <div class="timeline-grid">
+        <div class="t-item rv d1">
+          <div class="t-year">2026</div>
+          <p><b>The Promise begins.</b> The first Promise Accounts are seeded at birth. The health moonshots launch. Community investment breaks ground.</p>
+        </div>
+        <div class="t-item rv d2">
+          <div class="t-year">2044</div>
+          <p><b>The first Promise generation comes of age</b> — with real capital to their name: tuition, a first home, a first business.</p>
+        </div>
+        <div class="t-item rv d3">
+          <div class="t-year">2060</div>
+          <p><b>The diseases that defined our grandparents' old age</b> are treatable or cured. Every community safer than the decade before.</p>
+        </div>
+        <div class="t-item rv d4">
+          <div class="t-year">2076</div>
+          <p><b>America's 300th birthday.</b> Promise children raise their own children in the most prosperous nation the world has ever known.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="creed">
+  <div class="wrap">
+    <div class="kicker rv" style="justify-content:center">The Creed</div>
+    <p class="creed-line rv d1">We believe tomorrow must be better than today — and that this is a <span class="gold">duty</span>, not a wish.</p>
+    <p class="creed-line rv d2">We believe every child is born a <span class="gold">shareholder in America</span>.</p>
+    <p class="creed-line rv d3">We believe in work, in family, in community, in faith, and in each other.</p>
+    <p class="creed-line rv d4">We believe safety and justice are the <span class="gold">same promise spoken twice</span>.</p>
+    <p class="creed-line rv d5">We believe in sacrifice today for prosperity tomorrow.</p>
+    <p class="creed-final rv d5">One nation, under God, with liberty, justice, and prosperity for all.</p>
+    <p class="creed-stars rv d5">★ ★ ★</p>
+  </div>
+</section>
+
+<section id="pledge">
+  <div class="pledge-box rv">
+    <div class="kicker" style="justify-content:center">Join the Movement</div>
+    <h2>Take the Pledge</h2>
+    <p>The Promise is not kept by politicians. It is kept by people. Add your name to the covenant — and help build the country our great-grandchildren deserve.</p>
+    <form name="pledge" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="pledge">
+      <p style="display:none"><input name="bot-field"></p>
+      <input type="text" name="first-name" placeholder="First name" required>
+      <input type="text" name="last-name" placeholder="Last name" required>
+      <input class="full" type="email" name="email" placeholder="Email address" required>
+      <input class="full" type="text" name="zip" placeholder="ZIP code" inputmode="numeric" pattern="[0-9]{5}" required>
+      <button type="submit">I Take the Promise</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand"><span class="nav-star">★</span>The American Promise</div>
+  <p>Tomorrow will be better than today. © 2026 The American Promise Movement.</p>
+</footer>
+
+<script>
+/* ============ WAVING FLAG — procedural canvas animation ============ */
+(function(){
+  const canvas=document.getElementById('flag');
+  const ctx=canvas.getContext('2d');
+
+  /* --- paint a high-res US flag onto an offscreen canvas --- */
+  const FW=1520,FH=800;                 // 1.9 : 1 official ratio
+  const off=document.createElement('canvas');
+  off.width=FW;off.height=FH;
+  const o=off.getContext('2d');
+
+  const stripeH=FH/13;
+  for(let i=0;i<13;i++){
+    o.fillStyle=i%2===0?'#B31942':'#FFFFFF';
+    o.fillRect(0,i*stripeH,FW,stripeH+1);
+  }
+  const cantonW=FW*0.4,cantonH=stripeH*7;
+  o.fillStyle='#0A3161';
+  o.fillRect(0,0,cantonW,cantonH);
+
+  function star(cx,cy,r){
+    o.beginPath();
+    for(let k=0;k<5;k++){
+      const a=-Math.PI/2+k*2*Math.PI/5;
+      const a2=a+Math.PI/5;
+      o.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));
+      o.lineTo(cx+r*0.382*Math.cos(a2),cy+r*0.382*Math.sin(a2));
+    }
+    o.closePath();o.fill();
+  }
+  o.fillStyle='#FFFFFF';
+  const rs=cantonH/22;                  // star radius
+  for(let row=0;row<9;row++){
+    const n=row%2===0?6:5;
+    const xoff=row%2===0?cantonW/12:cantonW/6;
+    for(let c=0;c<n;c++){
+      star(xoff+c*cantonW/6,cantonH/10+row*cantonH/10,rs*1.05);
+    }
+  }
+
+  /* --- animate: vertical slice displacement + fold shading --- */
+  let W,H,dpr;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=canvas.clientWidth;H=canvas.clientHeight;
+    canvas.width=W*dpr;canvas.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  const SLICE=4;                        // px per slice (screen space)
+  let t=0,running=true,lastTs=0;
+
+  function draw(ts){
+    if(!running){requestAnimationFrame(draw);return;}
+    const dt=lastTs?Math.min(ts-lastTs,50):16;lastTs=ts;
+    t+=dt*0.0022;
+
+    // cover-fit the flag to viewport with headroom for wave amplitude
+    const margin=H*0.10;
+    const scale=Math.max(W/FW,(H-margin*0)/FH)*1.08;
+    const dw=FW*scale,dh=FH*scale;
+    const ox=(W-dw)/2,oy=(H-dh)/2;
+
+    ctx.clearRect(0,0,W,H);
+    const slices=Math.ceil(dw/SLICE);
+    for(let s=0;s<slices;s++){
+      const x=s*SLICE;                  // x within drawn flag
+      const u=x/dw;                     // 0..1 across the fly
+      // wave: amplitude grows toward the fly end, two superposed waves
+      const amp=(H*0.012)+(H*0.045)*Math.pow(u,1.4);
+      const phase=u*9.5-t*2.4;
+      const phase2=u*17.0-t*3.7;
+      const dy=Math.sin(phase)*amp+Math.sin(phase2)*amp*0.28;
+      // shading from wave slope → cloth folds
+      const slope=Math.cos(phase)*amp*9.5/dw+Math.cos(phase2)*amp*0.28*17/dw;
+      const light=slope*900;            // tune contrast
+
+      const sx=Math.floor(u*FW);
+      const sw=Math.ceil(SLICE/scale)+1;
+      ctx.drawImage(off,sx,0,sw,FH,ox+x,oy+dy,SLICE+1,dh);
+
+      if(light>0.012){
+        ctx.fillStyle='rgba(255,255,255,'+Math.min(light*0.55,0.22)+')';
+        ctx.fillRect(ox+x,oy+dy,SLICE+1,dh);
+      }else if(light<-0.012){
+        ctx.fillStyle='rgba(0,0,30,'+Math.min(-light*0.85,0.38)+')';
+        ctx.fillRect(ox+x,oy+dy,SLICE+1,dh);
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  // pause when hero is offscreen or tab hidden
+  new IntersectionObserver(e=>{running=e[0].isIntersecting;lastTs=0;},{threshold:0})
+    .observe(document.querySelector('.hero'));
+  document.addEventListener('visibilitychange',()=>{lastTs=0;});
+})();
+
+/* ============ nav state ============ */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+/* ============ scroll reveals ============ */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:0.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.premise-statement').forEach(el=>io.observe(el));
+
+/* duplicate marquee for seamless loop */
+const mt=document.getElementById('mtrack');
+mt.innerHTML+=mt.innerHTML;
+</script>
+</body>
+</html>
